@@ -483,6 +483,27 @@ def ep_yeager2():     # "배포 전 3초" 체크 카드
 ep_yeager2()
 cert('ep_yeager3','x',b_check)
 
+# ── 제이크 에피소드 보상 ──
+def ep_jake1(cv):     # 사내 탁구 대회 단체 사진: 탁구대 + 라켓 + 공 + 다섯 명
+    for (x,h,t) in ((2,'K','b'),(5,'c','g'),(8,'p','x'),(11,'q','m')): fig(cv,x,3,h,t)
+    cv.rect(2,9,12,2,'t'); cv.hline(2,9,12,'m'); cv.vline(8,8,3,'i'); cv.vline(3,11,1,'d'); cv.vline(12,11,1,'d')
+    cv.ell(14,5,1.3,1.3,'r'); cv.set(14,7,'D'); cv.set(13,2,'i')
+photo('ep_jake1','b','j','W',ep_jake1)
+def ep_jake2():       # 레고 멀티 AZ 모형: 받침판 두 칸 위에 서버·DB 블록 두 벌
+    cv=Cv(16,12); cv.rect(0,9,16,3,'L'); cv.hline(0,9,16,'l')
+    for x in (1,3,5,9,11,13): cv.set(x,8,'l')
+    for (ox,db) in ((1,'b'),(9,'y')):
+        cv.rect(ox,5,2,4,'g'); cv.set(ox,4,'W'); cv.rect(ox+3,5,2,4,'g'); cv.set(ox+3,4,'W')
+        cv.rect(ox+1,2,3,2,db); cv.hline(ox+1,1,3,'i' if db=='y' else 'B')
+    cv.vline(8,4,5,'w')
+    cv.outline(); save('ep_jake2',cv)
+ep_jake2()
+def b_next(cv):       # "다음 판" 회고 보드: 제목 줄 + 체크 두 개 + 위로 향한 화살표
+    cv.hline(3,3,7,'b'); cv.hline(3,4,5,'b')
+    for y in (6,9): cv.set(3,y,'m'); cv.set(4,y+1,'m'); cv.set(5,y,'m'); cv.hline(7,y,3,'G')
+    cv.vline(12,4,4,'r'); cv.set(11,5,'r'); cv.set(13,5,'r')
+cert('ep_jake3','b',b_next)
+
 used=set(''.join(''.join(r) for r in ART.values()))-{'.'}
 out=['// 자동 생성 파일: scripts/office-art.py 를 고친 뒤 python3 scripts/office-art.py 로 다시 만드세요.',
      'export const ART_PAL: Record<string, string> = '+json.dumps({k:v for k,v in PAL.items() if k in used},ensure_ascii=False),

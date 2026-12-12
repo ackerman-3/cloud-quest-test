@@ -16,6 +16,8 @@ export const CHARS: Record<string, CharCfg> = {
   peer: { name: '니콜라스', role: '입사 동기', skin: '#fbe5d8', hair: '#f0a3bd', hairStyle: 'shag', eye: '#5b4e52', top: '#ececee', jacket: '#1f2026', bottom: '#26272d', shoes: '#18181c', earring: true, chain: true, print: true, sharp: true, roundFace: true, small: true },
   // 팀장 자리 교체 인물
   bahee: { name: '리바희', role: '클라우드사업팀 팀장', skin: '#f8e8de', hair: '#17151a', hairStyle: 'curtain', eye: '#4a3028', top: '#8796ab', shirt: true, rolled: true, watch: '#141416', mug: '#26272c', bottom: '#2b2e36', shoes: '#1c1c20', sharp: true, roundFace: true, small: true },
+  // 팀장 자리 교체 인물: 제이크(밝고 다정한 골든리트리버형, 승부에선 진지함)
+  jake: { name: '제이크', role: '클라우드사업팀 팀장', skin: '#f7e1d3', hair: '#17161b', hairStyle: 'parted', eye: '#4b3a34', top: '#cbb595', jacket: '#54392e', bottom: '#a9bccf', belt: '#1e1f24', shoes: '#ece9e4', sharp: true, roundFace: true, small: true },
   // 선배 자리 교체 인물
   jiae: { name: '한지애', role: '연구개발 리더(선배)', skin: '#f4d8c2', hair: '#5a2e22', hairStyle: 'lowpony', eye: '#b06a22', top: '#f3ead8', jacket: '#1f5c5a', bottom: '#3a3f4a', shoes: '#4a3428', glasses: '#7d8248', softGlasses: true, smirk: true, small: true },
   // 동기 자리 교체 인물

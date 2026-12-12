@@ -6,6 +6,7 @@ import { VOICE_YEAGER } from './voice-yeager'
 import { VOICE_BOAN } from './voice-boan'
 import { VOICE_SERVER } from './voice-server'
 import { VOICE_CODING } from './voice-coding'
+import { VOICE_JAKE } from './voice-jake'
 
 /**
  * 팀 자리: 팀장·선배·동기. 기존 인물의 저장 id는 유지하고 기본 멤버도 별도 id로 등록한다.
@@ -39,6 +40,7 @@ export const ALTS: Alt[] = [
   { id: 'bahee', seat: 'lead', voice: VOICE_BAHEE },
   { id: 'jiae', seat: 'senior', voice: VOICE_JIAE },
   { id: 'yeager', seat: 'peer', voice: VOICE_YEAGER },
+  { id: 'jake', seat: 'lead', voice: VOICE_JAKE },
 ]
 
 export const ORIGINAL_CAST: Cast = { lead: 'lead', senior: 'senior', peer: 'peer' }

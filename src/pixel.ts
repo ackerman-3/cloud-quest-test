@@ -3,6 +3,7 @@ export type Hair =
   | 'messy' // 부스스한 짧은 머리
   | 'side' // 옆가르마
   | 'curtain' // 가운데 가르마, 눈썹까지 내려오는 둥근 앞머리
+  | 'parted' // 살짝 옆 가르마, 앞머리가 양옆으로 갈라지고 옆머리가 귀를 덮는 길이
   | 'lowpony' // 낮게 묶은 곱슬머리 + 잔머리
   | 'slick' // 넘긴 머리
   | 'buzz' // 짧게 민 머리
@@ -52,6 +53,7 @@ export interface Look {
   narrow?: boolean // 가늘고 긴 눈
   smirk?: boolean // 한쪽 입꼬리가 올라간 미소
   softGlasses?: boolean // 얇은 반투명 둥근 사각 안경테
+  belt?: string // 바지 허리 벨트 색(버클은 은색)
 }
 
 export const W = 24
@@ -234,6 +236,11 @@ export function drawLook(c: Look, blink = false, talk = false): Grid {
   }
   // 허리선
   if (!c.skirt) rect(7, 27, 16, 27, tone(c.bottom, -0.35), 'cloth')
+  if (c.belt && !c.skirt) {
+    rect(7, 27, 16, 27, c.belt, 'acc')
+    set(11, 27, '#c9ccd2', 'acc')
+    set(12, 27, '#9aa0a8', 'acc')
+  }
 
   // ── 팔·손 ──
   shaded(4, 18, 5, 26, outer, 'cloth', 4, 5)
@@ -442,6 +449,26 @@ export function drawLook(c: Look, blink = false, talk = false): Grid {
       // 귀를 살짝 덮는 옆머리
       rect(FL - 1, 6, FL - 1, 11, hairD, 'hair')
       rect(FR + 1, 6, FR + 1, 11, hairD, 'hair')
+      break
+    case 'parted':
+      cap()
+      // 왼쪽으로 살짝 치우친 가르마, 이마 가운데가 조금 보이게 양옆으로 갈라지는 앞머리
+      for (let y = 2; y <= 6; y++) set(10, y, hairD, 'hair')
+      set(9, 0, c.hair, 'hair')
+      set(14, 0, c.hair, 'hair')
+      rect(FL, 7, 9, 7, c.hair, 'hair')
+      set(FL, 8, c.hair, 'hair')
+      set(FL + 1, 8, hairD, 'hair')
+      rect(12, 7, FR, 7, c.hair, 'hair')
+      rect(14, 8, FR, 8, c.hair, 'hair')
+      set(FR, 9, hairD, 'hair')
+      // 귀를 덮고 끝이 살짝 뻗친 옆머리
+      rect(FL - 1, 6, FL - 1, 12, c.hair, 'hair')
+      rect(FR + 1, 6, FR + 1, 12, hairD, 'hair')
+      set(FL - 2, 8, c.hair, 'hair')
+      set(FL - 2, 12, c.hair, 'hair')
+      set(FR + 2, 8, hairD, 'hair')
+      set(FR + 2, 12, hairD, 'hair')
       break
     case 'lowpony':
       cap()
