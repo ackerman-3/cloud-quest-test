@@ -1205,6 +1205,40 @@ function TeamSheet({ progress, onClose, onSave }: { progress: Progress; onClose:
       if (same >= 0) return cur.map((x, i) => (i === same ? id : x))
       return cur.length >= TEAM_SIZE ? cur : [...cur, id]
     })
+  // 기본 멤버는 항상 보이고, 나머지 동료는 3명씩 묶어 접어 둔다
+  const baseFriends = FRIENDS.filter((fr) => DEFAULT_TEAM.includes(fr.id))
+  const others = FRIENDS.filter((fr) => !DEFAULT_TEAM.includes(fr.id))
+  const groups: (typeof FRIENDS)[] = []
+  for (let i = 0; i < others.length; i += 3) groups.push(others.slice(i, i + 3))
+  const [openGroups, setOpenGroups] = useState<number[]>([])
+  const toggleGroup = (gi: number) => setOpenGroups((cur) => (cur.includes(gi) ? cur.filter((x) => x !== gi) : [...cur, gi]))
+  const renderCard = (fr: (typeof FRIENDS)[number]) => {
+    const c = CHARS[fr.id]
+    const b = bondOf(teamwork(progress, fr.id))
+    const eps = fr.episodes.filter((e) => seen.has(e.id)).length
+    const order = pick.indexOf(fr.id)
+    const seat = seatLabel(fr.id)
+    return (
+      <li key={fr.id}>
+        <button className={`team-card ${order >= 0 ? 'on' : ''}`} onClick={() => toggle(fr.id)} aria-pressed={order >= 0}>
+          <span className="team-spr">
+            <Sprite cfg={c} talking={false} className="team-sprite" />
+          </span>
+          <span className="team-text">
+            <b>
+              {c.name}
+              {seat && <em className="team-seat-tag">{seat} 자리</em>}
+            </b>
+            <small>{c.role}</small>
+            <small className="team-meta">
+              {BONDS[b.idx].name}{fr.episodes.length > 0 && <> · 에피소드 {eps}/{fr.episodes.length}</>}
+            </small>
+          </span>
+          <i className="team-check">{order >= 0 ? order + 1 : ''}</i>
+        </button>
+      </li>
+    )
+  }
   const cur = teamOf(progress)
   const unchanged = pick.length === cur.length && pick.every((x, i) => x === cur[i])
   return (
@@ -1218,35 +1252,22 @@ function TeamSheet({ progress, onClose, onSave }: { progress: Progress; onClose:
           </b>
           <small>사무실과 라운지에 함께 있을 동료 {TEAM_SIZE}명을 골라요. 팀장·선배·동기 자리는 한 명씩이고, 고른 사람이 프로젝트 대화에도 나와요.</small>
         </div>
-        <ul className="team-list">
-          {FRIENDS.map((fr) => {
-            const c = CHARS[fr.id]
-            const b = bondOf(teamwork(progress, fr.id))
-            const eps = fr.episodes.filter((e) => seen.has(e.id)).length
-            const order = pick.indexOf(fr.id)
-            const seat = seatLabel(fr.id)
-            return (
-              <li key={fr.id}>
-                <button className={`team-card ${order >= 0 ? 'on' : ''}`} onClick={() => toggle(fr.id)} aria-pressed={order >= 0}>
-                  <span className="team-spr">
-                    <Sprite cfg={c} talking={false} className="team-sprite" />
-                  </span>
-                  <span className="team-text">
-                    <b>
-                      {c.name}
-                      {seat && <em className="team-seat-tag">{seat} 자리</em>}
-                    </b>
-                    <small>{c.role}</small>
-                    <small className="team-meta">
-                      {BONDS[b.idx].name}{fr.episodes.length > 0 && <> · 에피소드 {eps}/{fr.episodes.length}</>}
-                    </small>
-                  </span>
-                  <i className="team-check">{order >= 0 ? order + 1 : ''}</i>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+        <ul className="team-list">{baseFriends.map(renderCard)}</ul>
+        {groups.map((g, gi) => {
+          const open = openGroups.includes(gi)
+          const picked = g.filter((fr) => pick.includes(fr.id)).length
+          return (
+            <div key={gi} className={`team-group ${open ? 'open' : ''}`}>
+              <button className="team-group-head" onClick={() => toggleGroup(gi)} aria-expanded={open}>
+                <b>그룹 {gi + 1}</b>
+                <small>{g.map((fr) => CHARS[fr.id].name).join(' · ')}</small>
+                {picked > 0 && <em className="team-group-badge">{picked}명 선택</em>}
+                <i className="team-group-arrow">{open ? '▴' : '▾'}</i>
+              </button>
+              {open && <ul className="team-list">{g.map(renderCard)}</ul>}
+            </div>
+          )
+        })}
         <small className="o-sub">팀에서 빠진 동료의 팀워크와 에피소드 기록은 그대로 남아요.</small>
         <div className="o-btns">
           <button className="ghost" onClick={() => onSave([...DEFAULT_TEAM])}>

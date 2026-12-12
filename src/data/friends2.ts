@@ -665,7 +665,7 @@ export const NEW_FRIENDS: Friend[] = [
       },
     ],
   },
-  // ── 정원: 선배 자리 교체 인물. 나보다 어린 선배. 평소엔 장난스럽고 은근 애교가 많지만, 업무에선 냉철하고 책임감 있는 노력파 ──
+  // ── 양정원: 선배 자리 교체 인물. 나보다 어린 선배. 평소엔 장난스럽고 은근 애교가 많지만, 업무에선 냉철하고 책임감 있는 노력파 ──
   {
     id: 'jungwon',
     specialty: '운영 설계 · 일정 조율',
@@ -717,7 +717,7 @@ export const NEW_FRIENDS: Friend[] = [
         scene: 'office',
         reward: { id: 'ep_jungwon1', name: '비 오는 창가 사진', art: 'ep_jungwon1', kind: '사진' },
         lines: [
-          { who: 'narr', text: '퇴근 직전, 사무실. 갑자기 쏟아진 비에 팀원들이 창가에 모였다. 우산을 챙긴 사람은 정원 한 명뿐이었다.' },
+          { who: 'narr', text: '퇴근 직전, 사무실. 갑자기 쏟아진 비에 팀원들이 창가에 모였다. 우산을 챙긴 사람은 양정원 한 명뿐이었다.' },
           { who: 'jungwon', text: '오늘 강수 확률 60퍼센트였어요. 아침에 확인했거든요.' },
           { who: 'jungwon', text: '그리고 사물함에 하나 더 있어요. 하나는 늘 예비로 두거든요. 하나가 고장 나도 집에는 가야 하니까요.' },
           { whenTeamedWith: 'jake', lines: [
@@ -753,7 +753,7 @@ export const NEW_FRIENDS: Friend[] = [
         scene: 'lounge',
         reward: { id: 'ep_jungwon2', name: '"담당: 정원" 이름표', art: 'ep_jungwon2', kind: '소품' },
         lines: [
-          { who: 'narr', text: '오후, 라운지. 정원이 서랍에서 낡은 이름표 하나를 꺼냈다. "담당: 정원"이라고 크게 적혀 있었다.' },
+          { who: 'narr', text: '오후, 라운지. 양정원이 서랍에서 낡은 이름표 하나를 꺼냈다. "담당: 정원"이라고 크게 적혀 있었다.' },
           { who: 'jungwon', text: '제가 처음 혼자 고객사 미팅 갔을 때 얘기예요. 고객사 분들이 저를 계속 "막내님"이라고 부르셨어요.' },
           { who: 'jungwon', text: '질문도 다 제 뒤에 있던 다른 회사 분한테 하시고요. 그분은 그날 처음 온 협력사 직원이었는데.' },
           {
@@ -822,7 +822,7 @@ export const NEW_FRIENDS: Friend[] = [
       },
     ],
   },
-  // ── 선우: 동기 자리 교체 인물. 밝고 리액션 큰 햇살형, 장난·애교가 많지만 연습할 땐 진지하고 생각이 깊은 노력파 ──
+  // ── 김선우: 동기 자리 교체 인물. 밝고 리액션 큰 햇살형, 장난·애교가 많지만 연습할 땐 진지하고 생각이 깊은 노력파 ──
   {
     id: 'sunwoo',
     specialty: '고객 커뮤니케이션 · 발표',
@@ -874,7 +874,7 @@ export const NEW_FRIENDS: Friend[] = [
         scene: 'office',
         reward: { id: 'ep_sunwoo1', name: '팀 단체 셀카', art: 'ep_sunwoo1', kind: '사진' },
         lines: [
-          { who: 'narr', text: '점심 직후, 사무실. 선우가 휴대폰 화면을 보며 울상을 짓고 있었다. "저장 공간이 부족합니다"라는 알림이 떠 있었다.' },
+          { who: 'narr', text: '점심 직후, 사무실. 김선우가 휴대폰 화면을 보며 울상을 짓고 있었다. "저장 공간이 부족합니다"라는 알림이 떠 있었다.' },
           { who: 'sunwoo', text: '사진이 3만 장이래. 근데 하나도 못 지우겠어. 다 표정이 달라.' },
           { who: 'sunwoo', text: '자주 보는 건 최근 한 달 치뿐인데… 옛날 사진도 언젠가는 볼 거란 말이야.' },
           { whenTeamedWith: 'jake', lines: [
@@ -910,7 +910,7 @@ export const NEW_FRIENDS: Friend[] = [
         scene: 'lounge',
         reward: { id: 'ep_sunwoo2', name: '공포 영화 팝콘 통', art: 'ep_sunwoo2', kind: '소품' },
         lines: [
-          { who: 'narr', text: '금요일 저녁, 라운지. 선우가 조명을 끄고 노트북으로 공포 영화를 틀었다. 팝콘 통이 테이블 한가운데 놓였다.' },
+          { who: 'narr', text: '금요일 저녁, 라운지. 김선우가 조명을 끄고 노트북으로 공포 영화를 틀었다. 팝콘 통이 테이블 한가운데 놓였다.' },
           { who: 'sunwoo', text: '이 장면 진짜 무서워. 눈 감지 말고 봐. …아, 나도 감았다.' },
           { whenTeamedWith: 'jake', lines: [
               { who: 'jake', text: 'I’m fine. 하나도 안 무서워요. …근데 불 조금만 켜도 돼요?' },
@@ -945,7 +945,7 @@ export const NEW_FRIENDS: Friend[] = [
         scene: 'meeting',
         reward: { id: 'ep_sunwoo3', name: '리허설 피드백 메모 액자', art: 'ep_sunwoo3', kind: '액자' },
         lines: [
-          { who: 'narr', text: '최종 발표 전날 밤, 회의실. 다들 퇴근한 줄 알았는데 회의실 불이 켜져 있었다. 선우가 혼자 화면 앞에서 발표를 반복하고 있었다.' },
+          { who: 'narr', text: '최종 발표 전날 밤, 회의실. 다들 퇴근한 줄 알았는데 회의실 불이 켜져 있었다. 김선우가 혼자 화면 앞에서 발표를 반복하고 있었다.' },
           { who: 'sunwoo', text: '아, 들켰다. 열한 번째야. 세 번째 장표에서 자꾸 말이 꼬여서.' },
           { who: 'sunwoo', text: '평소엔 웃고 넘기잖아. 근데 내일은 고객이 우리 설계를 믿을지 말지 정하는 날이니까. 이건 장난으로 하면 안 돼.' },
           { whenTeamedWith: 'jake', lines: [
