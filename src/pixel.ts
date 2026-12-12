@@ -3,6 +3,7 @@ export type Hair =
   | 'messy' // 부스스한 짧은 머리
   | 'side' // 옆가르마
   | 'curtain' // 가운데 가르마, 눈썹까지 내려오는 둥근 앞머리
+  | 'center' // 가운데 가르마, 양옆으로 내려오는 앞머리, 귀가 보이는 짧은 옆머리
   | 'parted' // 살짝 옆 가르마, 앞머리가 양옆으로 갈라지고 옆머리가 귀를 덮는 길이
   | 'lowpony' // 낮게 묶은 곱슬머리 + 잔머리
   | 'slick' // 넘긴 머리
@@ -53,6 +54,7 @@ export interface Look {
   narrow?: boolean // 가늘고 긴 눈
   smirk?: boolean // 한쪽 입꼬리가 올라간 미소
   softGlasses?: boolean // 얇은 반투명 둥근 사각 안경테
+  vneck?: string // 셔츠(top) 위에 입은 브이넥 니트 색: 목의 V·밑단·소매 끝으로 셔츠가 보임
   belt?: string // 바지 허리 벨트 색(버클은 은색)
 }
 
@@ -166,7 +168,7 @@ export function drawLook(c: Look, blink = false, talk = false): Grid {
   }
 
   // ── 몸통 ──
-  const outer = c.jacket ?? c.top
+  const outer = c.jacket ?? c.vneck ?? c.top
   shaded(6, 17, 17, 27, outer, 'cloth', 7, 15)
   del(6, 17)
   del(17, 17)
@@ -188,6 +190,25 @@ export function drawLook(c: Look, blink = false, talk = false): Grid {
       set(13, 19, '#e8e8e8', 'acc')
       set(13, 20, '#e8e8e8', 'acc')
     }
+  } else if (c.vneck) {
+    // 브이넥 사이로 보이는 셔츠 깃과 앞판
+    const sh = c.top
+    rect(9, 17, 14, 17, sh, 'cloth')
+    set(8, 17, tone(sh, 0.1), 'cloth')
+    set(15, 17, tone(sh, -0.12), 'cloth')
+    rect(10, 18, 13, 18, sh, 'cloth')
+    rect(11, 19, 12, 20, sh, 'cloth')
+    set(11, 17, tone(sh, -0.25), 'cloth')
+    set(12, 17, tone(sh, -0.25), 'cloth')
+    // 니트 V 테두리
+    set(9, 18, tone(c.vneck, -0.3), 'cloth')
+    set(14, 18, tone(c.vneck, -0.3), 'cloth')
+    set(10, 19, tone(c.vneck, -0.3), 'cloth')
+    set(13, 19, tone(c.vneck, -0.3), 'cloth')
+    set(11, 21, tone(c.vneck, -0.3), 'cloth')
+    set(12, 21, tone(c.vneck, -0.3), 'cloth')
+    // 니트 밑단 아래로 나온 셔츠 자락
+    rect(7, 26, 16, 26, tone(sh, -0.05), 'cloth')
   } else {
     if (c.shirt) {
       // 셔츠 깃과 단추선
@@ -254,6 +275,11 @@ export function drawLook(c: Look, blink = false, talk = false): Grid {
   rect(4, 27, 5, 28, c.skin, 'skin')
   rect(18, 27, 19, 28, skinD, 'skin')
   set(4, 28, skinD, 'skin')
+  if (c.vneck && !c.jacket) {
+    // 니트 소매 끝으로 나온 셔츠 커프스
+    rect(4, 26, 5, 26, c.top, 'cloth')
+    rect(18, 26, 19, 26, tone(c.top, -0.12), 'cloth')
+  }
   if (c.rolled) {
     // 걷어 올린 소매: 접힌 단 + 드러난 팔뚝
     rect(4, 23, 5, 23, tone(outer, 0.25), 'cloth')
@@ -449,6 +475,32 @@ export function drawLook(c: Look, blink = false, talk = false): Grid {
       // 귀를 살짝 덮는 옆머리
       rect(FL - 1, 6, FL - 1, 11, hairD, 'hair')
       rect(FR + 1, 6, FR + 1, 11, hairD, 'hair')
+      break
+    case 'center':
+      cap()
+      // 가운데 가르마: 정수리에서 이마 가운데까지 갈라지는 선
+      for (let y = 2; y <= 4; y++) set(11, y, hairD, 'hair')
+      set(10, 5, hairD, 'hair')
+      set(13, 5, hairD, 'hair')
+      rect(11, 5, 12, 5, hairD, 'hair')
+      // 가르마 사이로 보이는 이마
+      rect(11, 6, 12, 6, c.skin, 'skin')
+      set(10, 6, hairD, 'hair')
+      set(13, 6, hairD, 'hair')
+      set(8, 0, c.hair, 'hair')
+      set(15, 0, c.hair, 'hair')
+      set(8, 4, hairL, 'hair')
+      set(15, 4, hairL, 'hair')
+      // 양옆으로 갈라져 눈썹 끝을 살짝 덮는 앞머리(이마 가운데가 보임)
+      rect(FL, 7, 9, 7, c.hair, 'hair')
+      rect(FL, 8, FL + 1, 8, c.hair, 'hair')
+      set(FL, 9, hairD, 'hair')
+      rect(14, 7, FR, 7, c.hair, 'hair')
+      rect(FR - 1, 8, FR, 8, hairD, 'hair')
+      set(FR, 9, hairD, 'hair')
+      // 귀 위까지만 오는 옆머리
+      rect(FL - 1, 6, FL - 1, 9, c.hair, 'hair')
+      rect(FR + 1, 6, FR + 1, 9, hairD, 'hair')
       break
     case 'parted':
       cap()

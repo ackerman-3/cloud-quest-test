@@ -20,6 +20,8 @@ export const CHARS: Record<string, CharCfg> = {
   jake: { name: '제이크', role: '클라우드사업팀 팀장', skin: '#f7e1d3', hair: '#17161b', hairStyle: 'parted', eye: '#4b3a34', top: '#cbb595', jacket: '#54392e', bottom: '#a9bccf', belt: '#1e1f24', shoes: '#ece9e4', sharp: true, roundFace: true, small: true },
   // 선배 자리 교체 인물
   jiae: { name: '한지애', role: '연구개발 리더(선배)', skin: '#f4d8c2', hair: '#5a2e22', hairStyle: 'lowpony', eye: '#b06a22', top: '#f3ead8', jacket: '#1f5c5a', bottom: '#3a3f4a', shoes: '#4a3428', glasses: '#7d8248', softGlasses: true, smirk: true, small: true },
+  // 선배 자리 교체 인물: 정원(나보다 어린 선배, 평소엔 장난·애교, 업무에선 냉철)
+  jungwon: { name: '정원', role: '클라우드 아키텍트(선배)', skin: '#f8e3d6', hair: '#1d1a20', hairStyle: 'center', eye: '#4e3326', top: '#f6f7f9', vneck: '#262a45', bottom: '#2a2d40', shoes: '#e9e6e0', sharp: true, roundFace: true, small: true },
   // 동기 자리 교체 인물
   yeager: { name: '이예거', role: '입사 동기', skin: '#f2d2b8', hair: '#4a2c20', hairStyle: 'messy', eye: '#1f7f7a', top: '#f3ede0', jacket: '#c0603e', rolled: true, watch: '#141416', bottom: '#3a3c42', shoes: '#26262a', sharp: true, roundFace: true, small: true },
   flower: { name: '김봄', role: '플로라 꽃방 대표', skin: S.a, hair: '#b0552e', hairStyle: 'long', eye: '#7a5b3a', top: '#f6eedf', jacket: '#7aa56d', bottom: '#5b5e66', shoes: '#6a4a35', blush: true },

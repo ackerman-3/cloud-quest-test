@@ -504,6 +504,23 @@ def b_next(cv):       # "다음 판" 회고 보드: 제목 줄 + 체크 두 개 
     cv.vline(12,4,4,'r'); cv.set(11,5,'r'); cv.set(13,5,'r')
 cert('ep_jake3','b',b_next)
 
+# ── 정원 에피소드 보상 ──
+def ep_jungwon1(cv):  # 비 오는 창가: 창틀 + 빗줄기 + 기대 놓은 우산 두 개
+    cv.rect(1,1,14,7,'G'); cv.vline(8,1,7,'w')
+    for (x,y) in ((3,2),(5,4),(11,2),(13,5),(10,4),(3,6)): cv.set(x,y,'j'); cv.set(x,y+1,'B')
+    cv.ell(5,9,2.4,1.2,'u','U'); cv.vline(5,10,2,'k')
+    cv.ell(11,9,2.4,1.2,'m','t'); cv.vline(11,10,2,'k'); cv.set(12,11,'k')
+photo('ep_jungwon1','n','W','g',ep_jungwon1)
+def ep_jungwon2():    # "담당: 정원" 이름표: 클립 + 흰 카드 + 초록 띠
+    cv=Cv(14,12); cv.rect(5,0,4,2,'S'); cv.rect(1,2,12,9,'w'); cv.rect(1,2,12,2,'L')
+    cv.hline(3,6,4,'n'); cv.hline(3,8,7,'G'); cv.set(10,6,'u'); cv.set(11,6,'u')
+    cv.outline(); save('ep_jungwon2',cv)
+ep_jungwon2()
+def b_agree(cv):      # 합의 회의록: 세 줄 + 악수 표시
+    for y in (3,6,9): cv.set(3,y,'L'); cv.hline(5,y,6,'G')
+    cv.hline(11,8,2,'o'); cv.hline(11,9,2,'C')
+cert('ep_jungwon3','u',b_agree)
+
 used=set(''.join(''.join(r) for r in ART.values()))-{'.'}
 out=['// 자동 생성 파일: scripts/office-art.py 를 고친 뒤 python3 scripts/office-art.py 로 다시 만드세요.',
      'export const ART_PAL: Record<string, string> = '+json.dumps({k:v for k,v in PAL.items() if k in used},ensure_ascii=False),

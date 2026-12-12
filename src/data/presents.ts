@@ -96,6 +96,16 @@ export const PRESENT_TASTES: Record<string, PresentTaste> = {
     },
     normal: ['우와, 이렇게 좋은 걸요? 고마워요. 잘 쓸게요!', '마음 써 줘서 고마워요. 다음엔 제가 맛있는 거 쏠게요.'],
   },
+  jungwon: {
+    likes: ['plant', 'headphone', 'ticket'],
+    hint: '초록색·흰색·보라색을 좋아하고, 비 오는 날 산책과 영화 보기를 즐긴대요.',
+    special: {
+      plant: '초록색이다. 제 책상 창가에 둘게요. 비 오는 날엔 빗소리 들으면서 물 줄 거예요. 고마워요.',
+      headphone: '이거면 영화 볼 때 소리가 완전 다르겠어요. 끝까지 안 졸고 볼 수 있을 것 같아요. 고마워요.',
+      ticket: '콘서트 두 장이요? 같이 가요. 대신 끝나고 디저트는 제가 고를게요.',
+    },
+    normal: ['이렇게 좋은 걸요? 고마워요. 잘 쓸게요.', '…고마워요. 진짜로요. 잘 쓸게요.'],
+  },
   jiae: {
     likes: ['keyboard', 'headphone'],
     hint: '새 장비라면 일단 뜯어보고 싶어 해요. 밤샘 실험엔 음악이 꼭 필요하대요.',
