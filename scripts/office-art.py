@@ -521,6 +521,23 @@ def b_agree(cv):      # 합의 회의록: 세 줄 + 악수 표시
     cv.hline(11,8,2,'o'); cv.hline(11,9,2,'C')
 cert('ep_jungwon3','u',b_agree)
 
+# ── 선우 에피소드 보상 ──
+def ep_sunwoo1(cv):   # 팀 단체 셀카: 앞줄 얼굴 넷 + 브이 손 + 반짝임
+    for (x,h,t) in ((2,'K','w'),(5,'c','n'),(9,'K','o'),(12,'o','w')): fig(cv,x,4,h,t)
+    cv.set(14,3,'C'); cv.set(15,2,'C'); cv.set(13,2,'C')
+    cv.set(2,2,'z'); cv.set(8,2,'p')
+photo('ep_sunwoo1','p','B','j',ep_sunwoo1)
+def ep_sunwoo2():     # 공포 영화 팝콘 통: 빨강·흰 줄무늬 통 + 팝콘
+    cv=Cv(12,14); 
+    for x in range(1,11): cv.vline(x,5,8,'r' if (x//2)%2==0 else 'w')
+    cv.hline(1,13,10,'R')
+    for (x,y) in ((2,3),(4,2),(6,3),(8,2),(9,4),(3,4),(5,4),(7,4)): cv.ell(x,y,1.2,1.2,'z','y')
+    cv.outline(); save('ep_sunwoo2',cv)
+ep_sunwoo2()
+def b_notes(cv):      # 피드백 메모: 색색 포스트잇 네 장
+    for (x,y,c) in ((2,2,'y'),(7,2,'p'),(2,7,'M'),(7,7,'B')): cv.rect(x,y,4,4,c); cv.hline(x+1,y+2,2,'G')
+cert('ep_sunwoo3','p',b_notes)
+
 used=set(''.join(''.join(r) for r in ART.values()))-{'.'}
 out=['// 자동 생성 파일: scripts/office-art.py 를 고친 뒤 python3 scripts/office-art.py 로 다시 만드세요.',
      'export const ART_PAL: Record<string, string> = '+json.dumps({k:v for k,v in PAL.items() if k in used},ensure_ascii=False),

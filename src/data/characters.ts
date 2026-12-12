@@ -24,6 +24,8 @@ export const CHARS: Record<string, CharCfg> = {
   jungwon: { name: '정원', role: '클라우드 아키텍트(선배)', skin: '#f8e3d6', hair: '#1d1a20', hairStyle: 'center', eye: '#4e3326', top: '#f6f7f9', vneck: '#262a45', bottom: '#2a2d40', shoes: '#e9e6e0', sharp: true, roundFace: true, small: true },
   // 동기 자리 교체 인물
   yeager: { name: '이예거', role: '입사 동기', skin: '#f2d2b8', hair: '#4a2c20', hairStyle: 'messy', eye: '#1f7f7a', top: '#f3ede0', jacket: '#c0603e', rolled: true, watch: '#141416', bottom: '#3a3c42', shoes: '#26262a', sharp: true, roundFace: true, small: true },
+  // 동기 자리 교체 인물: 선우(밝고 리액션 큰 햇살형, 연습할 땐 진지함)
+  sunwoo: { name: '선우', role: '입사 동기', skin: '#f9e6da', hair: '#8a6248', hairStyle: 'shag', eye: '#4e3628', top: '#f7f6fa', bottom: '#4b5263', shoes: '#f0efec', blush: true, sharp: true, roundFace: true, small: true },
   flower: { name: '김봄', role: '플로라 꽃방 대표', skin: S.a, hair: '#b0552e', hairStyle: 'long', eye: '#7a5b3a', top: '#f6eedf', jacket: '#7aa56d', bottom: '#5b5e66', shoes: '#6a4a35', blush: true },
   publisher: { name: '남궁준', role: '한빛나래출판 마케팅팀장', skin: S.b, hair: '#9a9ca2', hairStyle: 'side', eye: '#4c5566', top: '#f2efe6', jacket: '#7b5a3e', tie: '#a63c3c', bottom: '#3f3a35', shoes: '#2d2522', glasses: '#6b4a2a' },
   fashion: { name: '윤다은', role: '무드웨어 CTO', skin: S.a, hair: '#1f1d26', hairStyle: 'short-f', eye: '#3e3a4a', top: '#2c2c35', jacket: '#d9d4cc', bottom: '#2c2c35', shoes: '#f0f0f0', earring: true },
